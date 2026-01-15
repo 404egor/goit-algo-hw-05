@@ -8,9 +8,10 @@ def input_error(func):
             return "Enter user name."
         except KeyError:
             return "Name not found."
+        
     return inner
 
-
+@input_error
 def parse_input(user_input):
     cmd, *args = user_input.split()
     return cmd.lower(), args
@@ -47,7 +48,7 @@ def show_all(contacts):
         result.append(f"{name}: {phone}")
     return "\n".join(result)
 
-
+@input_error
 def main():
     contacts = {}
     print("Welcome to the assistant bot!")
