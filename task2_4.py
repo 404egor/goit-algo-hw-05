@@ -48,36 +48,39 @@ def show_all(contacts):
         result.append(f"{name}: {phone}")
     return "\n".join(result)
 
-@input_error
+
 def main():
     contacts = {}
     print("Welcome to the assistant bot!")
 
     while True:
-        user_input = input("Enter a command: ")
-        command, args = parse_input(user_input)
+        try:
+            user_input = input("Enter a command: ")
+            command, args = parse_input(user_input)
 
-        if command in ("exit", "close"):
-            print("Good bye!")
-            break
+            if command in ("exit", "close"):
+                print("Good bye!")
+                break
 
-        elif command == "hello":
-            print("How can I help you?")
+            elif command == "hello":
+                print("How can I help you?")
 
-        elif command == "add":
-            print(add_contact(args, contacts))
+            elif command == "add":
+                print(add_contact(args, contacts))
 
-        elif command == "change":
-            print(change_contact(args, contacts))
+            elif command == "change":
+                print(change_contact(args, contacts))
 
-        elif command == "phone":
-            print(show_phone(args, contacts))
+            elif command == "phone":
+                print(show_phone(args, contacts))
 
-        elif command == "all":
-            print(show_all(contacts))
+            elif command == "all":
+                print(show_all(contacts))
 
-        else:
-            print("Invalid command.")
+            else:
+                print("Invalid command.")
+        except ValueError:
+            print("Give me name and phone please.")
 
 
 if __name__ == "__main__":
